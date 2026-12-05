@@ -474,7 +474,7 @@ hr {
 
 /* When TOC is present, use sidebar layout on wide screens */
 @media (min-width: 1100px) {
-  .post-layout {
+  .post-layout.has-toc {
     max-width: calc(var(--content-max) + var(--sidebar-width) + var(--space-8));
     grid-template-columns: var(--sidebar-width) 1fr;
     align-items: start;
@@ -942,6 +942,7 @@ hr {
    11. TOC
    ---------------------------------------------------------------- */
 .toc-wrap {
+  display: none;
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -951,6 +952,7 @@ hr {
   overflow-y: auto;
   overflow-x: hidden;
 }
+.post-layout.has-toc .toc-wrap { display: block; }
 .toc-header {
   display: flex;
   align-items: center;

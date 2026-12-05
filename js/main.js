@@ -160,6 +160,9 @@
       if (wrap) wrap.style.display = 'none';
     } else {
       // Find the minimum heading level as the root level
+      // Reserve the sidebar only when it actually has a usable TOC.
+      var postLayout = article.closest('.post-layout');
+      if (postLayout) postLayout.classList.add('has-toc');
       var minLevel = 6;
       headings.forEach(function (h) {
         var lv = parseInt(h.tagName.substring(1), 10);
